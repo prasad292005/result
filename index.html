@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGPA Calculator | GITAM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>SGPA Calculator</h1>
+            <p>Calculate your Semester Grade Point Average with precision</p>
+        </header>
+
+        <form id="sgpaForm">
+            <!-- Subject 1: FLAT -->
+            <div class="card subject-card" data-credits="3">
+                <div class="card-header">
+                    <h2>FLAT</h2>
+                    <span class="badge">3 Credits</span>
+                </div>
+                <div class="inputs-grid">
+                    <div class="input-group">
+                        <label>Sessional 1 (30%)</label>
+                        <select class="grade-select" name="flat_s1">
+                            <option value="" disabled selected>Select Grade</option>
+                            <!-- Options filled by JS -->
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Sessional 2 (45%)</label>
+                        <select class="grade-select" name="flat_s2">
+                            <option value="" disabled selected>Select Grade</option>
+                            <!-- Options filled by JS -->
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Learning Engagement (25%)</label>
+                        <select class="grade-select" name="flat_le">
+                            <option value="" disabled selected>Select Grade</option>
+                            <!-- Options filled by JS -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject 2: DBMS -->
+            <div class="card subject-card" data-credits="4">
+                <div class="card-header">
+                    <h2>DBMS</h2>
+                    <span class="badge">4 Credits</span>
+                </div>
+                <div class="inputs-grid">
+                    <div class="input-group">
+                        <label>Sessional 1 (30%)</label>
+                        <select class="grade-select" name="dbms_s1">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Sessional 2 (45%)</label>
+                        <select class="grade-select" name="dbms_s2">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Learning Engagement (25%)</label>
+                        <select class="grade-select" name="dbms_le">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject 3: Software Engineering -->
+            <div class="card subject-card" data-credits="4">
+                <div class="card-header">
+                    <h2>Software Engineering</h2>
+                    <span class="badge">4 Credits</span>
+                </div>
+                <div class="inputs-grid">
+                    <div class="input-group">
+                        <label>Sessional 1 (30%)</label>
+                        <select class="grade-select" name="se_s1">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Sessional 2 (45%)</label>
+                        <select class="grade-select" name="se_s2">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Learning Engagement (25%)</label>
+                        <select class="grade-select" name="se_le">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject 4: DAA -->
+            <div class="card subject-card" data-credits="3">
+                <div class="card-header">
+                    <h2>DAA</h2>
+                    <span class="badge">3 Credits</span>
+                </div>
+                <div class="inputs-grid">
+                    <div class="input-group">
+                        <label>Sessional 1 (30%)</label>
+                        <select class="grade-select" name="daa_s1">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Sessional 2 (45%)</label>
+                        <select class="grade-select" name="daa_s2">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Learning Engagement (25%)</label>
+                        <select class="grade-select" name="daa_le">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject 5: Program Elective (Variable Credits) -->
+            <div class="card subject-card" id="peCard" data-credits="3">
+                <div class="card-header">
+                    <h2>Program Elective</h2>
+                    <select id="peCredits" class="credit-select">
+                        <option value="3" selected>3 Credits</option>
+                        <option value="4">4 Credits</option>
+                    </select>
+                </div>
+                <div class="inputs-grid">
+                    <div class="input-group">
+                        <label>Sessional 1 (30%)</label>
+                        <select class="grade-select" name="pe_s1">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Sessional 2 (45%)</label>
+                        <select class="grade-select" name="pe_s2">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Learning Engagement (25%)</label>
+                        <select class="grade-select" name="pe_le">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject 6: OE -->
+            <div class="card subject-card" data-credits="3">
+                <div class="card-header">
+                    <h2>OE</h2>
+                    <span class="badge">3 Credits</span>
+                </div>
+                <div class="inputs-grid">
+                    <div class="input-group">
+                        <label>Sessional 1 (30%)</label>
+                        <select class="grade-select" name="oe_s1">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Sessional 2 (45%)</label>
+                        <select class="grade-select" name="oe_s2">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Learning Engagement (25%)</label>
+                        <select class="grade-select" name="oe_le">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject 7: MB -->
+            <div class="card subject-card" data-credits="3">
+                <div class="card-header">
+                    <h2>MB</h2>
+                    <span class="badge">3 Credits</span>
+                </div>
+                <div class="inputs-grid">
+                    <div class="input-group">
+                        <label>Sessional 1 (30%)</label>
+                        <select class="grade-select" name="mb_s1">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Sessional 2 (45%)</label>
+                        <select class="grade-select" name="mb_s2">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Learning Engagement (25%)</label>
+                        <select class="grade-select" name="mb_le">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject 8: CLAD (Single Grade) -->
+            <div class="card subject-card" data-credits="1">
+                <div class="card-header">
+                    <h2>CLAD</h2>
+                    <span class="badge">1 Credit</span>
+                </div>
+                <div class="inputs-grid single-col">
+                    <div class="input-group">
+                        <label>Final Grade</label>
+                        <select class="grade-select" name="clad_final">
+                            <option value="" disabled selected>Select Grade</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="calculateBtn" class="calculate-btn">Calculate SGPA</button>
+        </form>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Your SGPA</h2>
+            <div class="sgpa-value" id="sgpaDisplay">0.00</div>
+            <p id="sgpaMessage">Great job!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
